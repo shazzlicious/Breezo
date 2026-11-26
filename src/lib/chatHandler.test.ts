@@ -13,7 +13,9 @@ function makeRequest(body: unknown, headers: Record<string, string> = {}) {
 }
 
 const geminiOk = (text: string) =>
-  new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text }] } }] }), { status: 200 });
+  new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text }] } }] }), {
+    status: 200,
+  });
 
 describe("handleChat", () => {
   beforeEach(() => {
@@ -76,7 +78,10 @@ describe("handleChat", () => {
   });
 
   it("returns 502 when Gemini returns no text", async () => {
-    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(JSON.stringify({ candidates: [] }), { status: 200 })));
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(new Response(JSON.stringify({ candidates: [] }), { status: 200 })),
+    );
     const res = await handleChat(makeRequest({ message: "hi" }));
     expect(res.status).toBe(502);
   });
@@ -88,7 +93,10 @@ describe("handleChat", () => {
   });
 
   it("rate limits after 20 requests from the same IP", async () => {
-    vi.stubGlobal("fetch", vi.fn().mockImplementation(async () => geminiOk("ok")));
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockImplementation(async () => geminiOk("ok")),
+    );
     const headers = { "x-forwarded-for": "203.0.113.9" };
     let last = 200;
     for (let i = 0; i < 21; i++) {

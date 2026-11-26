@@ -7,8 +7,19 @@ afterEach(() => vi.unstubAllGlobals());
 
 describe("parseAirQuality", () => {
   it("parses a valid response and rounds the AQI", () => {
-    const r = parseAirQuality({ current: { us_aqi: 190.6, pm2_5: 80.2, pm10: 120.5, time: "2026-11-26T10:00" } }, "Lucknow", "India");
-    expect(r).toEqual({ city: "Lucknow", country: "India", usAqi: 191, pm25: 80.2, pm10: 120.5, time: "2026-11-26T10:00" });
+    const r = parseAirQuality(
+      { current: { us_aqi: 190.6, pm2_5: 80.2, pm10: 120.5, time: "2026-11-26T10:00" } },
+      "Lucknow",
+      "India",
+    );
+    expect(r).toEqual({
+      city: "Lucknow",
+      country: "India",
+      usAqi: 191,
+      pm25: 80.2,
+      pm10: 120.5,
+      time: "2026-11-26T10:00",
+    });
   });
   it("defaults missing particle values to 0 and omits an unknown country", () => {
     const r = parseAirQuality({ current: { us_aqi: 50, time: "t" } }, "Delhi");
@@ -16,9 +27,12 @@ describe("parseAirQuality", () => {
     expect(r.pm10).toBe(0);
     expect("country" in r).toBe(false);
   });
-  it.each([null, {}, { current: {} }, { current: { us_aqi: "50" } }])("throws for bad data %j", (data) => {
-    expect(() => parseAirQuality(data, "X")).toThrow();
-  });
+  it.each([null, {}, { current: {} }, { current: { us_aqi: "50" } }])(
+    "throws for bad data %j",
+    (data) => {
+      expect(() => parseAirQuality(data, "X")).toThrow();
+    },
+  );
 });
 
 describe("fetchAirQuality", () => {
@@ -32,7 +46,9 @@ describe("fetchAirQuality", () => {
   it("returns a reading after geocoding and fetching", async () => {
     const f = vi
       .fn()
-      .mockResolvedValueOnce(ok({ results: [{ name: "Lucknow", country: "India", latitude: 26.8, longitude: 80.9 }] }))
+      .mockResolvedValueOnce(
+        ok({ results: [{ name: "Lucknow", country: "India", latitude: 26.8, longitude: 80.9 }] }),
+      )
       .mockResolvedValueOnce(ok({ current: { us_aqi: 150, pm2_5: 60, pm10: 90, time: "t" } }));
     vi.stubGlobal("fetch", f);
     const r = await fetchAirQuality("Lucknow");

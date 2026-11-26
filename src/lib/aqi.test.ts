@@ -26,6 +26,12 @@ describe("getAqiCategory", () => {
 
 describe("aqiBgClass", () => {
   it("has a class for every level", () => {
-    expect(Object.keys(aqiBgClass).sort()).toEqual(["good", "moderate", "sensitive", "unhealthy", "very"]);
+    expect(Object.keys(aqiBgClass).sort()).toEqual([
+      "good",
+      "moderate",
+      "sensitive",
+      "unhealthy",
+      "very",
+    ]);
   });
 });

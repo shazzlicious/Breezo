@@ -22,7 +22,11 @@ describe("validateProfile", () => {
   });
 
   it("rejects a description over 500 characters", () => {
-    expect(validateProfile({ ...valid, description: "a".repeat(501) })["description"]).toBeDefined();
-    expect(validateProfile({ ...valid, description: "a".repeat(500) })["description"]).toBeUndefined();
+    expect(
+      validateProfile({ ...valid, description: "a".repeat(501) })["description"],
+    ).toBeDefined();
+    expect(
+      validateProfile({ ...valid, description: "a".repeat(500) })["description"],
+    ).toBeUndefined();
   });
 });

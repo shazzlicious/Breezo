@@ -49,7 +49,12 @@ export function buildSystemPrompt(aqi: number | null, profile?: ChatRequest["pro
       `Family: ${profile.familySize} people${sensitive.length ? ` including ${sensitive.join(", ")}` : ""}. ` +
         `Commute: ${profile.commute}, ${profile.distanceKm} km/day. Cooking fuel: ${profile.fuel}. ` +
         `Home has: ${
-          [profile.purifier && "air purifier", profile.windows && "openable windows", profile.plants && "plants", profile.exhaustFan && "exhaust fan"]
+          [
+            profile.purifier && "air purifier",
+            profile.windows && "openable windows",
+            profile.plants && "plants",
+            profile.exhaustFan && "exhaust fan",
+          ]
             .filter(Boolean)
             .join(", ") || "none of the listed air aids"
         }.`,
@@ -64,7 +69,10 @@ export interface GeminiContent {
 }
 
 /** Maps chat history to Gemini format: keeps the last few turns and always starts with a user turn. */
-export function toGeminiContents(history: ChatRequest["history"], message: string): GeminiContent[] {
+export function toGeminiContents(
+  history: ChatRequest["history"],
+  message: string,
+): GeminiContent[] {
   const mapped: GeminiContent[] = history.slice(-MAX_HISTORY).map((m) => ({
     role: m.role === "user" ? "user" : "model",
     parts: [{ text: m.text }],

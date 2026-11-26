@@ -8,7 +8,9 @@ afterEach(() => vi.unstubAllGlobals());
 
 describe("askBreezo", () => {
   it("returns the AI reply on success and sends the AQI", async () => {
-    const f = vi.fn().mockResolvedValue(new Response(JSON.stringify({ reply: "Stay in." }), { status: 200 }));
+    const f = vi
+      .fn()
+      .mockResolvedValue(new Response(JSON.stringify({ reply: "Stay in." }), { status: 200 }));
     vi.stubGlobal("fetch", f);
     expect(await askBreezo("Is it safe?", { air })).toBe("Stay in.");
     const sent = JSON.parse(f.mock.calls[0]![1].body as string);
@@ -27,7 +29,10 @@ describe("askBreezo", () => {
   });
 
   it("falls back when the reply is empty", async () => {
-    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(JSON.stringify({ reply: "  " }), { status: 200 })));
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(new Response(JSON.stringify({ reply: "  " }), { status: 200 })),
+    );
     expect(await askBreezo("hello", { air: null })).toContain("couldn't reach");
   });
 });

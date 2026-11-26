@@ -27,9 +27,15 @@ async function callModel(model: string, apiKey: string, body: string): Promise<s
       return null;
     }
     const data = (await res.json()) as GeminiResponse;
-    const reply = data.candidates?.[0]?.content?.parts?.map((p) => p.text ?? "").join("").trim();
+    const reply = data.candidates?.[0]?.content?.parts
+      ?.map((p) => p.text ?? "")
+      .join("")
+      .trim();
     if (!reply) {
-      console.error(`Gemini ${model} returned no text. Finish reason:`, data.candidates?.[0]?.finishReason ?? "none");
+      console.error(
+        `Gemini ${model} returned no text. Finish reason:`,
+        data.candidates?.[0]?.finishReason ?? "none",
+      );
       return null;
     }
     return reply;

@@ -15,9 +15,15 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Breezo — Every Breath Counts" },
-      { name: "description", content: "Live air quality and a personalised clean-air plan for city families." },
+      {
+        name: "description",
+        content: "Live air quality and a personalised clean-air plan for city families.",
+      },
       { property: "og:title", content: "Breezo — Every Breath Counts" },
-      { property: "og:description", content: "Live air quality and a personalised clean-air plan for city families." },
+      {
+        property: "og:description",
+        content: "Live air quality and a personalised clean-air plan for city families.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

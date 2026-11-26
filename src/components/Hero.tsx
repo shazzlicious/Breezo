@@ -9,9 +9,12 @@ export function Hero() {
           Plan your family's day around the air.
         </h1>
         <p className="mt-4 text-lg text-muted-foreground">
-          Check live air quality, then get simple steps to cut emissions and keep your home's air clean.
+          Check live air quality, then get simple steps to cut emissions and keep your home's air
+          clean.
         </p>
-        <a href="#planner" className="btn-primary mt-6">Start planning</a>
+        <a href="#planner" className="btn-primary mt-6">
+          Start planning
+        </a>
       </div>
       <img src={logo} alt="Breezo logo — Every Breath Counts" className="mx-auto w-full max-w-sm" />
     </section>

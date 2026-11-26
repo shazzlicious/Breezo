@@ -161,12 +161,26 @@
     border-color: var(--color-border);
   }
 
-  html { scroll-behavior: smooth; }
-  body { font-family: var(--font-sans); }
-  :focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: var(--font-sans);
+  }
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 2px;
+  }
   @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
   }
   body {
     background-color: var(--color-background);
@@ -182,14 +196,32 @@
   padding: 1.5rem;
 }
 @utility btn-primary {
-  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
-  background: var(--primary); color: var(--primary-foreground);
-  font-weight: 800; white-space: nowrap; border-radius: 9999px; padding: .75rem 1.5rem;
-  transition: transform .15s, filter .15s;
-  &:hover { filter: brightness(1.05); transform: translateY(-1px); }
-  &:disabled { opacity: .6; transform: none; }
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-weight: 800;
+  white-space: nowrap;
+  border-radius: 9999px;
+  padding: 0.75rem 1.5rem;
+  transition:
+    transform 0.15s,
+    filter 0.15s;
+  &:hover {
+    filter: brightness(1.05);
+    transform: translateY(-1px);
+  }
+  &:disabled {
+    opacity: 0.6;
+    transform: none;
+  }
 }
 @utility field {
-  width: 100%; border: 1px solid var(--input); background: var(--card);
-  border-radius: var(--radius-md); padding: .625rem .875rem;
+  width: 100%;
+  border: 1px solid var(--input);
+  background: var(--card);
+  border-radius: var(--radius-md);
+  padding: 0.625rem 0.875rem;
 }

@@ -8,7 +8,9 @@ import type { AirReading } from "@/types";
 export async function fetchAirQuality(city: string): Promise<AirReading> {
   const name = city.trim();
   if (!name) throw new Error("Please enter a city name.");
-  const geo = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(name)}&count=1`);
+  const geo = await fetch(
+    `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(name)}&count=1`,
+  );
   if (!geo.ok) throw new Error("Could not look up that city. Please try again.");
   const g = await geo.json();
   const place = g.results?.[0];
@@ -28,8 +30,11 @@ export async function fetchAirQuality(city: string): Promise<AirReading> {
  * @throws Error if the response has no numeric us_aqi value.
  */
 export function parseAirQuality(data: unknown, city: string, country?: string): AirReading {
-  const c = (data as { current?: { us_aqi?: unknown; pm2_5?: number; pm10?: number; time?: string } } | null)?.current;
-  if (!c || typeof c.us_aqi !== "number") throw new Error("No current air quality reading for this place.");
+  const c = (
+    data as { current?: { us_aqi?: unknown; pm2_5?: number; pm10?: number; time?: string } } | null
+  )?.current;
+  if (!c || typeof c.us_aqi !== "number")
+    throw new Error("No current air quality reading for this place.");
   return {
     city,
     ...(country ? { country } : {}),
