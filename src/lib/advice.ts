@@ -4,6 +4,14 @@ import { getAqiCategory } from "./aqi";
 // kg CO2 per km, rough averages
 const EMISSIONS: Record<FamilyProfile["commute"], number> = { walk: 0, cycle: 0, bike: 0.07, car: 0.17, public: 0.04 };
 
+/**
+ * Builds a personalised plan from a family profile and the live AQI.
+ * Rule-based: no network calls, so it is fast and fully testable.
+ * @param p - The family's routine, cooking fuel and home features.
+ * @param aqi - Current US AQI, or null if live data has not loaded.
+ * @returns A banner, up to 5 low-emission steps, up to 5 indoor tips,
+ *          estimated monthly CO2 saved (kg) and a 0-100 score.
+ */
 export function generateAdvice(p: FamilyProfile, aqi: number | null): AdviceResult {
   const vulnerable = p.hasChildren || p.hasElderly || p.hasAsthma;
   const cat = aqi == null ? null : getAqiCategory(aqi);

@@ -67,7 +67,13 @@ async function callModel(
     return null;
   }
 }
-
+/**
+ * POST /api/chat handler. Checks the API key, rate limit (20 per minute per IP),
+ * body size and schema, then tries each Gemini model in turn until one replies.
+ * The API key is read from the environment and never sent to the browser.
+ * @param request - The incoming HTTP request.
+ * @returns JSON `{ reply }` on success, or `{ error }` with status 400, 413, 429, 500 or 502.
+ */
 export async function handleChat(request: Request): Promise<Response> {
   const apiKey = process.env["GEMINI_API_KEY"];
   if (!apiKey) {

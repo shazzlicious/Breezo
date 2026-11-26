@@ -6,7 +6,12 @@ export interface BreezoContext {
   profile?: FamilyProfile;
 }
 
-/** Asks the Gemini-powered /api/chat endpoint; falls back to simple local rules if it fails. */
+/**
+ * Asks the Gemini-powered /api/chat endpoint; falls back to simple local rules if it fails.
+ * @param message - The user's question.
+ * @param context - Live air reading, chat history and optional family profile.
+ * @returns The AI reply, or an offline fallback reply.
+ */
 export async function askBreezo(message: string, context: BreezoContext): Promise<string> {
   try {
     const res = await fetch("/api/chat", {
@@ -29,6 +34,11 @@ export async function askBreezo(message: string, context: BreezoContext): Promis
   }
 }
 
+/**
+ * Offline keyword replies used when the AI endpoint is unreachable.
+ * @param message - The user's question.
+ * @param air - Current air reading, or null if not loaded.
+ */
 export function fallbackReply(message: string, air: AirReading | null): string {
   const m = message.toLowerCase();
   const aqi = air?.usAqi;

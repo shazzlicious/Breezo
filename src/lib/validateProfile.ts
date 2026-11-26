@@ -1,5 +1,10 @@
 export interface ProfileInput { familySize: string; distanceKm: string; description: string }
 
+/**
+ * Validates the routine form's text inputs.
+ * @param v - Raw string values from the form.
+ * @returns A map of field name to error message. An empty object means the input is valid.
+ */
 export function validateProfile(v: ProfileInput): Record<string, string> {
   const e: Record<string, string> = {};
   const size = Number(v.familySize);

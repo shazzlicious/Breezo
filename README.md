@@ -54,3 +54,16 @@ Environment variables:
 
 ## Tech stack
 TanStack Start, React, TypeScript, Tailwind CSS, Zod, Vitest, Open-Meteo, Google Gemini.
+## Testing
+
+Run `npm test` (Vitest). Tests cover:
+
+- `chatHandler`: API key check, validation errors (400/413), rate limiting (429), Gemini success and failure paths (502), key sent in a header.
+- `chatApi`: request schema limits, system prompt content, Gemini history mapping.
+- `aqi`: every AQI category boundary (50, 51, 100, 101, 150, 151, 200, 201).
+- `advice`: banner text by AQI, commute and fuel steps, indoor tips, score range.
+- `airQuality`: response parsing and the geocode + fetch flow with mocked network calls.
+- `askBreezo`: AI success, error and empty-reply fallbacks.
+- `validateProfile`: form limits and boundary values.
+
+CI (`.github/workflows/ci.yml`) runs typecheck, tests and build on every push.

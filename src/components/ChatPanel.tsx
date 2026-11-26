@@ -22,7 +22,7 @@ export function ChatPanel({ air, profile }: ChatPanelProps) {
     setMessages((m) => [...m, { id: crypto.randomUUID(), role: "user", text }]);
     setInput("");
     setBusy(true);
-    const reply = await askBreezo(text, { air, history, profile });
+    const reply = await askBreezo(text, { air, history, ...(profile !== undefined ? { profile } : {}) });
     setMessages((m) => [...m, { id: crypto.randomUUID(), role: "breezo", text: reply }]);
     setBusy(false);
   }

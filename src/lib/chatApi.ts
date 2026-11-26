@@ -69,7 +69,7 @@ export function toGeminiContents(history: ChatRequest["history"], message: strin
     role: m.role === "user" ? "user" : "model",
     parts: [{ text: m.text }],
   }));
-  while (mapped.length > 0 && mapped[0].role === "model") mapped.shift();
+  while (mapped[0]?.role === "model") mapped.shift();
   mapped.push({ role: "user", parts: [{ text: message }] });
   return mapped;
 }
