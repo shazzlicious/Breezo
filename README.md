@@ -55,6 +55,27 @@ Environment variables:
 - `GEMINI_API_KEY`: your Google AI Studio key (server only)
 - `GEMINI_MODEL`: preferred model (default `gemini-flash-latest`)
 
+## Project structure
+
+- `src/lib/aqi.ts`: AQI category, colour and advice mapping
+- `src/lib/advice.ts`: rule-based advice and impact score
+- `src/lib/airQuality.ts`: Open-Meteo geocoding and air quality client
+- `src/lib/validateProfile.ts`: family profile validation
+- `src/lib/chatApi.ts`: request schema and prompt building for the chat
+- `src/lib/gemini.ts`: Gemini API client with model fallback
+- `src/lib/rateLimit.ts`: per-IP rate limiter
+- `src/lib/chatHandler.ts`: the `/api/chat` request handler
+- `src/components/`: UI components (Hero, AirQualityCard, RoutineForm, ResultsPanel, ChatPanel and others)
+
+## Testing
+
+Unit and component tests use Vitest and Testing Library, covering the advice engine, AQI mapping, air quality client, validation, rate limiter, chat API and handler, and key components.
+
+```sh
+npm test          # run all tests
+npm run lint      # ESLint + Prettier
+```
+
 ## Assumptions
 
 - Emission factors (kg CO2 per km) and the 22 commuting days per month are rough averages for estimates, not precise measurements.
